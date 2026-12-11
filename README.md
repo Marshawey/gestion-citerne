@@ -36,24 +36,24 @@ Le projet a été conçu et simulé sous **Mokxi** (fichier [`Gestion citerne.mo
 ## 🔗 Chaîne d'information et chaîne de puissance
 
 ```mermaid
-flowchart LR
+flowchart TB
     classDef info fill:#e8f1ff,stroke:#2f6fed,color:#0b2a6b
     classDef puis fill:#fff1e6,stroke:#e8590c,color:#5c2200
     classDef mo fill:#e6fcf5,stroke:#0ca678,color:#063d2c
     classDef ext fill:#f1f3f5,stroke:#868e96,color:#212529
 
-    NIV(["Niveau d'eau<br/>dans la citerne"]):::ext
-
     subgraph CI["🧠 CHAÎNE D'INFORMATION"]
         direction LR
+        NIV(["Niveau d'eau<br/>dans la citerne"]):::ext
         ACQ["<b>ACQUÉRIR</b><br/>3 capteurs à flotteur<br/>N1 · N2 · N3 (contact NO)"]:::info
         TRA["<b>TRAITER</b><br/>ESP32-S3<br/>machine à états"]:::info
         COM["<b>COMMUNIQUER</b><br/>LCD 20×4 I²C<br/>Voyant V1 + Buzzer BZ1"]:::info
+        UTIL(["Utilisateur"]):::ext
+        NIV -.->|"grandeur<br/>physique"| ACQ
         ACQ -->|"GPIO 2 · 41 · 40<br/>signaux logiques"| TRA
         TRA -->|"I²C SDA 8 / SCL 9<br/>GPIO 5"| COM
+        COM -.->|"messages visuels<br/>& sonores"| UTIL
     end
-
-    UTIL(["Utilisateur"]):::ext
 
     subgraph CP["⚡ CHAÎNE DE PUISSANCE"]
         direction LR
@@ -62,19 +62,16 @@ flowchart LR
         CON["<b>CONVERTIR</b><br/>2 pompes 6 V<br/>P1 · P2"]:::puis
         TRS["<b>TRANSMETTRE</b><br/>Tuyaux /<br/>canalisations"]:::puis
         AGI["<b>AGIR</b><br/>Évacuer l'eau<br/>de la citerne"]:::puis
+        MOE(["Eau dans la citerne<br/>(niveau haut)"]):::mo
+        MOS(["Eau évacuée<br/>(niveau maîtrisé)"]):::mo
         ALI -->|"énergie électrique<br/>6 V"| DIS
         DIS -->|"énergie électrique<br/>distribuée"| CON
         CON -->|"énergie<br/>hydraulique"| TRS
         TRS --> AGI
+        MOE ==> AGI ==> MOS
     end
 
-    MOE(["Eau dans la citerne<br/>(niveau haut)"]):::mo
-    MOS(["Eau évacuée<br/>(niveau maîtrisé)"]):::mo
-
-    NIV -.->|grandeur physique| ACQ
-    COM -.->|messages visuels & sonores| UTIL
-    TRA ==>|"ordres<br/>GPIO 1 → Relais 1<br/>GPIO 42 → Relais 2"| DIS
-    MOE ==> AGI ==> MOS
+    CI ==>|"ORDRES : GPIO 1 → Relais 1 · GPIO 42 → Relais 2"| CP
 ```
 
 👉 Version détaillée (flux d'énergie, grandeurs, composants) : [`docs/chaine-information-puissance.md`](docs/chaine-information-puissance.md)
