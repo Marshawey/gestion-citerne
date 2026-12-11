@@ -1,0 +1,613 @@
+{
+  "version": 1,
+  "name": "Gestion citerne",
+  "parts": [
+    {
+      "id": "esp32s31",
+      "type": "esp32s3",
+      "props": {
+        "wifiRssi": -52,
+        "wifiSsid": "Mokxi-Lab",
+        "wifiPassword": "breadboard",
+        "wifiMac": "",
+        "revision": "1.0"
+      },
+      "x": 1600,
+      "y": -300,
+      "rot": 0
+    },
+    {
+      "id": "buzzer1",
+      "type": "buzzer",
+      "props": {},
+      "x": 1560,
+      "y": -780,
+      "rot": 0,
+      "label": "BZ1"
+    },
+    {
+      "id": "bb1",
+      "type": "breadboard-mini",
+      "props": {},
+      "x": 1940,
+      "y": -240,
+      "rot": 0
+    },
+    {
+      "id": "bb3",
+      "type": "breadboard-mini",
+      "props": {},
+      "x": 1560,
+      "y": -760,
+      "rot": 0
+    },
+    {
+      "id": "led1",
+      "type": "led",
+      "props": {
+        "color": "red"
+      },
+      "x": 1840,
+      "y": -760,
+      "rot": 0,
+      "label": "V1"
+    },
+    {
+      "id": "r2",
+      "type": "resistor",
+      "props": {
+        "value": 1000,
+        "power": "1/4 W"
+      },
+      "x": 1780,
+      "y": -720,
+      "rot": 0
+    },
+    {
+      "id": "relay1",
+      "type": "relay",
+      "props": {
+        "trigger": "high",
+        "pull_ms": 10,
+        "release_ms": 5
+      },
+      "x": 1220,
+      "y": -400,
+      "rot": 0
+    },
+    {
+      "id": "waterpump1",
+      "type": "waterpump",
+      "props": {
+        "model": "custom",
+        "voltage": 6,
+        "flow": 120,
+        "resistance": 4,
+        "inertia": 50,
+        "back_emf": 0.85
+      },
+      "x": 700,
+      "y": -240,
+      "rot": 180
+    },
+    {
+      "id": "vcc1",
+      "type": "vcc",
+      "props": {
+        "voltage": 6
+      },
+      "x": 1280,
+      "y": -460,
+      "rot": 0
+    },
+    {
+      "id": "gnd1",
+      "type": "gnd",
+      "props": {},
+      "x": 1080,
+      "y": -460,
+      "rot": 180
+    },
+    {
+      "id": "bb2",
+      "type": "breadboard-mini",
+      "props": {},
+      "x": 1160,
+      "y": -60,
+      "rot": 0
+    },
+    {
+      "id": "relay2",
+      "type": "relay",
+      "props": {
+        "trigger": "high",
+        "pull_ms": 10,
+        "release_ms": 5
+      },
+      "x": 1120,
+      "y": 300,
+      "rot": 180
+    },
+    {
+      "id": "waterpump2",
+      "type": "waterpump",
+      "props": {
+        "model": "custom",
+        "voltage": 6,
+        "flow": 120,
+        "resistance": 4,
+        "inertia": 50,
+        "back_emf": 0.85
+      },
+      "x": 720,
+      "y": 220,
+      "rot": 180
+    },
+    {
+      "id": "lcd2004i2c1",
+      "type": "lcd2004i2c",
+      "props": {},
+      "x": 2000,
+      "y": -760,
+      "rot": 0,
+      "label": "LCD"
+    },
+    {
+      "id": "floatswitch1",
+      "type": "floatswitch",
+      "props": {
+        "model": "vertical",
+        "contact": "NO",
+        "level": 10
+      },
+      "x": 2180,
+      "y": -360,
+      "rot": 0,
+      "label": "N1"
+    },
+    {
+      "id": "floatswitch3",
+      "type": "floatswitch",
+      "props": {
+        "model": "vertical",
+        "contact": "NO",
+        "level": 10
+      },
+      "x": 1900,
+      "y": -360,
+      "rot": 0,
+      "label": "N3"
+    },
+    {
+      "id": "floatswitch2",
+      "type": "floatswitch",
+      "props": {
+        "model": "vertical",
+        "contact": "NO",
+        "level": 10
+      },
+      "x": 2040,
+      "y": -360,
+      "rot": 0,
+      "label": "N2"
+    }
+  ],
+  "wires": [
+    {
+      "id": "w2",
+      "from": "led1:C",
+      "to": "bb3:e16",
+      "color": "#010409"
+    },
+    {
+      "id": "w3",
+      "from": "buzzer1:2",
+      "to": "bb3:b16",
+      "color": "#010409",
+      "bends": [
+        {
+          "x": 1600,
+          "y": -520
+        }
+      ]
+    },
+    {
+      "id": "w25",
+      "from": "esp32s31:5",
+      "to": "bb3:a1",
+      "color": "#e14b4b",
+      "bends": [
+        {
+          "x": 1580,
+          "y": -180
+        }
+      ]
+    },
+    {
+      "id": "w28",
+      "from": "bb3:c1",
+      "to": "bb3:h11",
+      "color": "#e14b4b",
+      "bends": [
+        {
+          "x": 1780,
+          "y": -540
+        }
+      ]
+    },
+    {
+      "id": "w26",
+      "from": "lcd2004i2c1:GND",
+      "to": "bb3:d16",
+      "color": "#010409",
+      "bends": [
+        {
+          "x": 2200,
+          "y": -800
+        },
+        {
+          "x": 1960,
+          "y": -800
+        },
+        {
+          "x": 1960,
+          "y": -560
+        }
+      ]
+    },
+    {
+      "id": "w29",
+      "from": "bb2:j17",
+      "to": "lcd2004i2c1:VCC",
+      "color": "#e14b4b",
+      "bends": [
+        {
+          "x": 1560,
+          "y": -20
+        },
+        {
+          "x": 1560,
+          "y": -820
+        },
+        {
+          "x": 2220,
+          "y": -820
+        }
+      ]
+    },
+    {
+      "id": "w9",
+      "from": "esp32s31:5V",
+      "to": "bb2:g17",
+      "color": "#e14b4b",
+      "bends": [
+        {
+          "x": 1560,
+          "y": 140
+        },
+        {
+          "x": 1560,
+          "y": 40
+        }
+      ]
+    },
+    {
+      "id": "w8",
+      "from": "esp32s31:G",
+      "to": "bb2:c17",
+      "color": "#010409"
+    },
+    {
+      "id": "w13",
+      "from": "bb2:i17",
+      "to": "relay1:VCC",
+      "color": "#e14b4b",
+      "bends": [
+        {
+          "x": 1320,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "w14",
+      "from": "bb2:d17",
+      "to": "relay1:GND",
+      "color": "#010409",
+      "bends": [
+        {
+          "x": 1280,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "w16",
+      "from": "bb2:f17",
+      "to": "relay2:VCC",
+      "color": "#e14b4b",
+      "bends": [
+        {
+          "x": 1260,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "id": "w17",
+      "from": "relay2:GND",
+      "to": "bb2:a17",
+      "color": "#010409",
+      "bends": [
+        {
+          "x": 1300,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "w10",
+      "from": "relay1:NO",
+      "to": "waterpump1:V+",
+      "color": "#2f6fed",
+      "bends": [
+        {
+          "x": 1360,
+          "y": -180
+        }
+      ]
+    },
+    {
+      "id": "w11",
+      "from": "vcc1:VCC",
+      "to": "relay1:COM",
+      "color": "#e14b4b",
+      "bends": [
+        {
+          "x": 1300,
+          "y": -420
+        },
+        {
+          "x": 1480,
+          "y": -420
+        },
+        {
+          "x": 1480,
+          "y": -220
+        },
+        {
+          "x": 1380,
+          "y": -220
+        }
+      ]
+    },
+    {
+      "id": "w12",
+      "from": "waterpump1:V-",
+      "to": "gnd1:GND",
+      "color": "#010409",
+      "bends": [
+        {
+          "x": 1100,
+          "y": -200
+        }
+      ]
+    },
+    {
+      "id": "w15",
+      "from": "vcc1:VCC",
+      "to": "relay2:COM",
+      "color": "#e14b4b",
+      "bends": [
+        {
+          "x": 1200,
+          "y": -420
+        }
+      ]
+    },
+    {
+      "id": "w21",
+      "from": "relay2:NO",
+      "to": "waterpump2:V+",
+      "color": "#2f6fed",
+      "bends": [
+        {
+          "x": 1220,
+          "y": 280
+        }
+      ]
+    },
+    {
+      "id": "w1",
+      "from": "esp32s31:Gb",
+      "to": "bb3:a16",
+      "color": "#010409",
+      "bends": [
+        {
+          "x": 1800,
+          "y": -500
+        }
+      ]
+    },
+    {
+      "id": "w5",
+      "from": "esp32s31:2",
+      "to": "bb1:i15",
+      "color": "#2f6fed"
+    },
+    {
+      "id": "w20",
+      "from": "esp32s31:41",
+      "to": "bb1:g8",
+      "color": "#2f6fed"
+    },
+    {
+      "id": "w23",
+      "from": "esp32s31:40",
+      "to": "bb1:f1",
+      "color": "#2f6fed"
+    },
+    {
+      "id": "w24",
+      "from": "esp32s31:Gc",
+      "to": "bb1:f2",
+      "color": "#010409",
+      "bends": [
+        {
+          "x": 1980,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "w7",
+      "from": "esp32s31:Gd",
+      "to": "bb1:f9",
+      "color": "#010409",
+      "bends": [
+        {
+          "x": 2120,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "w19",
+      "from": "bb1:g9",
+      "to": "bb1:g16",
+      "color": "#010409"
+    },
+    {
+      "id": "w4",
+      "from": "gnd1:GND",
+      "to": "waterpump2:V-",
+      "color": "#010409",
+      "bends": [
+        {
+          "x": 1140,
+          "y": -420
+        },
+        {
+          "x": 1140,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "wl1",
+      "from": "lcd2004i2c1:SDA",
+      "to": "esp32s31:8",
+      "color": "#8a5cf5",
+      "bends": [
+        {
+          "x": 2240,
+          "y": -840
+        },
+        {
+          "x": 1540,
+          "y": -840
+        },
+        {
+          "x": 1540,
+          "y": -40
+        }
+      ]
+    },
+    {
+      "id": "wl2",
+      "from": "lcd2004i2c1:SCL",
+      "to": "esp32s31:9",
+      "color": "#d4a72c",
+      "bends": [
+        {
+          "x": 2260,
+          "y": -860
+        },
+        {
+          "x": 1520,
+          "y": -860
+        },
+        {
+          "x": 1520,
+          "y": 20
+        }
+      ]
+    },
+    {
+      "id": "w30",
+      "from": "esp32s31:1",
+      "to": "relay1:IN",
+      "color": "#d94f9c",
+      "bends": [
+        {
+          "x": 1860,
+          "y": -200
+        },
+        {
+          "x": 1860,
+          "y": -420
+        },
+        {
+          "x": 2520,
+          "y": -420
+        },
+        {
+          "x": 2520,
+          "y": -880
+        },
+        {
+          "x": 1500,
+          "y": -880
+        },
+        {
+          "x": 1500,
+          "y": -200
+        },
+        {
+          "x": 1300,
+          "y": -200
+        }
+      ]
+    },
+    {
+      "id": "w18",
+      "from": "esp32s31:42",
+      "to": "relay2:IN",
+      "color": "#d94f9c",
+      "bends": [
+        {
+          "x": 2360,
+          "y": -160
+        },
+        {
+          "x": 2360,
+          "y": 260
+        },
+        {
+          "x": 1280,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "w27",
+      "from": "bb3:e1",
+      "to": "buzzer1:1",
+      "color": "#e14b4b"
+    }
+  ],
+  "projects": {
+    "*": {
+      "files": {
+        "sketch.ino": "// Mokxi.\n// This circuit has no board, so Run simulates the parts only.\n// Add a board and pick a program in its Firmware panel: the editor then shows\n// that program's source, and Run builds what you type here for that board.\n\nvoid setup() {\n  pinMode(13, OUTPUT);\n  Serial.begin(115200);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(500);\n  digitalWrite(13, LOW);\n  delay(500);\n}\n"
+      },
+      "main": "sketch.ino"
+    },
+    "esp32s31": {
+      "files": {
+        "sketch.ino": "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n\nconst uint8_t PIN_N1     = 2;\nconst uint8_t PIN_N2     = 41;\nconst uint8_t PIN_N3     = 40;\nconst uint8_t PIN_P1     = 1;\nconst uint8_t PIN_P2     = 42;\nconst uint8_t PIN_ALARME = 5;\nconst uint8_t PIN_SDA    = 8;\nconst uint8_t PIN_SCL    = 9;\n\nconst uint8_t LCD_ADRESSE = 0x27;\nconst unsigned long PERIODE_LECTURE_MS = 50;\nconst unsigned int  FREQUENCE_BUZZER_HZ = 2000;\nconst unsigned long PERIODE_ALARME_MS  = 200;\nconst unsigned long PERIODE_CLIGNOT_MS = 600;\n\nenum EtatCiterne { NIVEAU_0, NIVEAU_1, NIVEAU_2, NIVEAU_CRITIQUE, ERREUR_NIVEAU };\n\nLiquidCrystal_I2C lcd(LCD_ADRESSE, 20, 4);\n\nbool n1 = false, n2 = false, n3 = false;\nEtatCiterne etat = NIVEAU_0;\nbool premierAffichage = true;\nbool pompe1 = false, pompe2 = false, alarme = false;\nbool alarmeActive = false;\nunsigned long derniereLecture = 0;\n\nbool seuilAtteint(uint8_t broche) {\n  return digitalRead(broche) == LOW;\n}\n\nconst char* texteOnOff(bool v) { return v ? \"ON\" : \"OFF\"; }\n\nconst char* texteEtat(EtatCiterne e) {\n  switch (e) {\n    case NIVEAU_0:        return \"Niveau 0 (bas)\";\n    case NIVEAU_1:        return \"Niveau 1\";\n    case NIVEAU_2:        return \"Niveau 2\";\n    case NIVEAU_CRITIQUE: return \"Niveau critique\";\n    default:              return \"ERREUR NIVEAU\";\n  }\n}\n\nEtatCiterne determinerEtat(bool a, bool b, bool c) {\n  if (!a && !b && !c) return NIVEAU_0;\n  if ( a && !b && !c) return NIVEAU_1;\n  if ( a &&  b && !c) return NIVEAU_2;\n  if ( a &&  b &&  c) return NIVEAU_CRITIQUE;\n  return ERREUR_NIVEAU;\n}\n\nvoid calculerSorties(EtatCiterne e) {\n  switch (e) {\n    case NIVEAU_0:        pompe1 = false; pompe2 = false; alarme = false; break;\n    case NIVEAU_1:        pompe1 = true;  pompe2 = false; alarme = false; break;\n    case NIVEAU_2:        pompe1 = true;  pompe2 = true;  alarme = false; break;\n    case NIVEAU_CRITIQUE:\n      pompe1 = true; pompe2 = true;\n      alarme = (millis() / PERIODE_ALARME_MS) % 2;\n      break;\n    case ERREUR_NIVEAU:\n      pompe1 = true; pompe2 = true;\n      alarme = (millis() / PERIODE_CLIGNOT_MS) % 2;\n      break;\n  }\n}\n\nvoid appliquerSorties() {\n  digitalWrite(PIN_P1,     pompe1 ? HIGH : LOW);\n  digitalWrite(PIN_P2,     pompe2 ? HIGH : LOW);\n  if (alarme != alarmeActive) {\n    if (alarme) {\n      tone(PIN_ALARME, FREQUENCE_BUZZER_HZ);\n    } else {\n      noTone(PIN_ALARME);\n      digitalWrite(PIN_ALARME, LOW);\n    }\n    alarmeActive = alarme;\n  }\n}\n\nvoid afficherLCD() {\n  char ligne[3][21];\n\n  switch (etat) {\n    case NIVEAU_0:        strcpy(ligne[0], \"CITERNE : NIVEAU 0\"); break;\n    case NIVEAU_1:        strcpy(ligne[0], \"CITERNE : NIVEAU 1\"); break;\n    case NIVEAU_2:        strcpy(ligne[0], \"CITERNE : NIVEAU 2\"); break;\n    case NIVEAU_CRITIQUE: strcpy(ligne[0], \"!! NIVEAU CRITIQUE !\"); break;\n    default:              strcpy(ligne[0], \"!! ERREUR NIVEAU !!\"); break;\n  }\n  snprintf(ligne[1], sizeof(ligne[1]), \"P1:%-3s   P2:%-3s\", texteOnOff(pompe1), texteOnOff(pompe2));\n  if (etat == NIVEAU_CRITIQUE)\n    strcpy(ligne[2], \"VOYANT+SIRENE: ON\");\n  else if (etat == ERREUR_NIVEAU)\n    strcpy(ligne[2], \"VERIFIER CAPTEUR\");\n  else\n    strcpy(ligne[2], \"ALARME: OFF\");\n\n  lcd.clear();\n  for (uint8_t i = 0; i < 3; i++) {\n    lcd.setCursor(0, i);\n    lcd.print(ligne[i]);\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n\n  pinMode(PIN_N1, INPUT_PULLUP);\n  pinMode(PIN_N2, INPUT_PULLUP);\n  pinMode(PIN_N3, INPUT_PULLUP);\n  pinMode(PIN_P1, OUTPUT);\n  pinMode(PIN_P2, OUTPUT);\n  pinMode(PIN_ALARME, OUTPUT);\n  appliquerSorties();\n\n  Wire.begin(PIN_SDA, PIN_SCL);\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n  if (millis() - derniereLecture >= PERIODE_LECTURE_MS) {\n    derniereLecture = millis();\n\n    n1 = seuilAtteint(PIN_N1);\n    n2 = seuilAtteint(PIN_N2);\n    n3 = seuilAtteint(PIN_N3);\n\n    EtatCiterne nouvelEtat = determinerEtat(n1, n2, n3);\n    bool changement = (nouvelEtat != etat) || premierAffichage;\n    etat = nouvelEtat;\n\n    calculerSorties(etat);\n    appliquerSorties();\n\n    if (changement) {\n      Serial.printf(\"N1N2N3=%d%d%d -> %s\\n\", n1, n2, n3, texteEtat(etat));\n      afficherLCD();\n      premierAffichage = false;\n    }\n  }\n}\n"
+      },
+      "main": "sketch.ino"
+    }
+  }
+}
