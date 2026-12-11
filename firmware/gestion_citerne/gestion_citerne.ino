@@ -1,3 +1,6 @@
+// Gestion citerne - ESP32-S3
+// Programme ecrit par Claude (Anthropic).
+
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 
