@@ -1,0 +1,10 @@
+flowchart TB
+    SYS[["«system»<br/><b>Gestion citerne</b>"]]
+    U(["Utilisateur / exploitant"])
+    EAU(["Eau de la citerne"])
+    RES(["Réseau / alimentation 6 V"])
+    EVAC(["Exutoire (évacuation)"])
+    U ---|"lit l'état, entend l'alarme"| SYS
+    EAU ---|"niveau mesuré, eau pompée"| SYS
+    RES ---|"fournit l'énergie"| SYS
+    SYS ---|"rejette l'eau"| EVAC

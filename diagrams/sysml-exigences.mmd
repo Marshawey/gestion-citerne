@@ -1,0 +1,82 @@
+requirementDiagram
+    direction LR
+
+    requirement REQ_0 {
+        id: 0
+        text: "Gerer automatiquement le niveau de la citerne"
+        risk: high
+        verifymethod: test
+    }
+    functionalRequirement REQ_1 {
+        id: 1
+        text: "Detecter 3 seuils de niveau N1 N2 N3"
+        risk: high
+        verifymethod: test
+    }
+    functionalRequirement REQ_2 {
+        id: 2
+        text: "Mettre en marche P1 des N1, puis P2 des N2"
+        risk: high
+        verifymethod: test
+    }
+    functionalRequirement REQ_3 {
+        id: 3
+        text: "Declencher voyant et buzzer au niveau critique N3"
+        risk: high
+        verifymethod: test
+    }
+    functionalRequirement REQ_4 {
+        id: 4
+        text: "Signaler une combinaison de capteurs incoherente et pomper par securite"
+        risk: medium
+        verifymethod: test
+    }
+    interfaceRequirement REQ_5 {
+        id: 5
+        text: "Afficher etat, pompes et alarme sur LCD 20x4"
+        risk: low
+        verifymethod: inspection
+    }
+    performanceRequirement REQ_6 {
+        id: 6
+        text: "Lire les capteurs toutes les 50 ms"
+        risk: medium
+        verifymethod: analysis
+    }
+    physicalRequirement REQ_7 {
+        id: 7
+        text: "Alimenter les pompes en 6 V DC isole de la logique 5 V / 3,3 V"
+        risk: medium
+        verifymethod: inspection
+    }
+
+    element Flotteurs {
+        type: "Capteurs a flotteur NO"
+    }
+    element ESP32S3 {
+        type: "Microcontroleur"
+    }
+    element Relais_Pompes {
+        type: "2 relais + 2 pompes 6V"
+    }
+    element Alarme {
+        type: "LED V1 + buzzer BZ1"
+    }
+    element LCD {
+        type: "LCD2004 I2C 0x27"
+    }
+
+    REQ_0 - contains -> REQ_1
+    REQ_0 - contains -> REQ_2
+    REQ_0 - contains -> REQ_3
+    REQ_0 - contains -> REQ_4
+    REQ_0 - contains -> REQ_5
+    REQ_0 - contains -> REQ_6
+    REQ_0 - contains -> REQ_7
+    Flotteurs - satisfies -> REQ_1
+    Relais_Pompes - satisfies -> REQ_2
+    Alarme - satisfies -> REQ_3
+    ESP32S3 - satisfies -> REQ_4
+    LCD - satisfies -> REQ_5
+    ESP32S3 - satisfies -> REQ_6
+    Relais_Pompes - satisfies -> REQ_7

@@ -1,0 +1,13 @@
+flowchart LR
+    classDef info fill:#e8f1ff,stroke:#2f6fed,color:#0b2a6b
+    classDef puis fill:#fff1e6,stroke:#e8590c,color:#5c2200
+    MCU["ESP32-S3<br/>(TRAITER)"]:::info
+    R1["Relais 1"]:::puis
+    R2["Relais 2"]:::puis
+    P1["Pompe P1"]:::puis
+    P2["Pompe P2"]:::puis
+    V6["6 V DC"]:::puis
+    MCU -->|"GPIO1 HIGH si N1"| R1
+    MCU -->|"GPIO42 HIGH si N2"| R2
+    V6 ==> R1 ==> P1
+    V6 ==> R2 ==> P2

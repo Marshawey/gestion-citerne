@@ -1,0 +1,32 @@
+sequenceDiagram
+    autonumber
+    participant EAU as Eau
+    participant F as Flotteurs N1/N2/N3
+    participant MCU as ESP32-S3
+    participant R as Relais 1 / 2
+    participant P as Pompes P1 / P2
+    participant A as Voyant + Buzzer
+    participant L as LCD 20x4
+
+    loop toutes les 50 ms
+        MCU->>F: digitalRead(2, 41, 40)
+        F-->>MCU: n1, n2, n3
+    end
+
+    EAU->>F: niveau atteint N1
+    MCU->>R: GPIO1 = HIGH
+    R->>P: P1 alimentée (6 V)
+    MCU->>L: "CITERNE : NIVEAU 1"
+
+    EAU->>F: niveau atteint N2
+    MCU->>R: GPIO42 = HIGH
+    R->>P: P2 alimentée (6 V)
+    MCU->>L: "CITERNE : NIVEAU 2"
+
+    EAU->>F: niveau atteint N3
+    MCU->>A: tone(5, 2000 Hz) / noTone, période 200 ms
+    MCU->>L: "!! NIVEAU CRITIQUE !" / "VOYANT+SIRENE: ON"
+
+    P->>EAU: évacuation → le niveau redescend
+    MCU->>A: noTone(5)
+    MCU->>L: "CITERNE : NIVEAU 2"

@@ -1,0 +1,35 @@
+flowchart LR
+    classDef blk fill:#ffffff,stroke:#343a40,stroke-width:2px
+    subgraph IBD["ibd [block] SystemeGestionCiterne"]
+        direction LR
+        N1["N1 : CapteurFlotteur"]:::blk
+        N2["N2 : CapteurFlotteur"]:::blk
+        N3["N3 : CapteurFlotteur"]:::blk
+        MCU["mcu : ESP32_S3"]:::blk
+        LCD["lcd : LCD2004_I2C"]:::blk
+        ALM["alarme : Voyant V1 + Buzzer BZ1"]:::blk
+        R1["relais1 : ModuleRelais"]:::blk
+        R2["relais2 : ModuleRelais"]:::blk
+        P1["p1 : Pompe"]:::blk
+        P2["p2 : Pompe"]:::blk
+        ALI["alim : Alimentation6V"]:::blk
+
+        N1 -->|"bool · GPIO2"| MCU
+        N2 -->|"bool · GPIO41"| MCU
+        N3 -->|"bool · GPIO40"| MCU
+        MCU -->|"I²C · SDA8/SCL9"| LCD
+        MCU -->|"PWM 2 kHz · GPIO5"| ALM
+        MCU -->|"cmd · GPIO1"| R1
+        MCU -->|"cmd · GPIO42"| R2
+        MCU -->|"5 V / GND"| R1
+        MCU -->|"5 V / GND"| R2
+        MCU -->|"5 V / GND"| LCD
+        ALI ==>|"6 V → COM"| R1
+        ALI ==>|"6 V → COM"| R2
+        R1 ==>|"6 V · NO"| P1
+        R2 ==>|"6 V · NO"| P2
+    end
+
+    linkStyle 0,1,2,3,4,5,6 stroke:#2f6fed,stroke-width:2px
+    linkStyle 7,8,9 stroke:#adb5bd
+    linkStyle 10,11,12,13 stroke:#e8590c,stroke-width:3px

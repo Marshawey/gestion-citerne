@@ -1,0 +1,18 @@
+flowchart LR
+    U(["Utilisateur"])
+    EAU(["Eau"])
+    subgraph S["Système : Gestion citerne"]
+        UC1(["Surveiller le niveau<br/>de la citerne"])
+        UC2(["Évacuer l'eau<br/>par paliers"])
+        UC3(["Afficher l'état<br/>du système"])
+        UC4(["Alerter en cas de<br/>niveau critique"])
+        UC5(["Détecter un défaut<br/>capteur"])
+    end
+    EAU --- UC1
+    UC2 --- EAU
+    U --- UC3
+    U --- UC4
+    UC2 -. "«include»" .-> UC1
+    UC4 -. "«extend»" .-> UC1
+    UC5 -. "«extend»" .-> UC1
+    UC3 -. "«include»" .-> UC1

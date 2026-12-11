@@ -1,0 +1,27 @@
+stateDiagram-v2
+    direction LR
+    [*] --> NIVEAU_0 : setup()
+
+    NIVEAU_0 : NIVEAU_0 (bas)
+    NIVEAU_0 : P1 OFF · P2 OFF · alarme OFF
+    NIVEAU_1 : NIVEAU_1
+    NIVEAU_1 : P1 ON · P2 OFF · alarme OFF
+    NIVEAU_2 : NIVEAU_2
+    NIVEAU_2 : P1 ON · P2 ON · alarme OFF
+    NIVEAU_CRITIQUE : NIVEAU_CRITIQUE
+    NIVEAU_CRITIQUE : P1 ON · P2 ON · alarme 200 ms
+    ERREUR_NIVEAU : ERREUR_NIVEAU
+    ERREUR_NIVEAU : P1 ON · P2 ON · alarme 600 ms
+
+    NIVEAU_0 --> NIVEAU_1 : N1
+    NIVEAU_1 --> NIVEAU_0 : not N1
+    NIVEAU_1 --> NIVEAU_2 : N1 and N2
+    NIVEAU_2 --> NIVEAU_1 : not N2
+    NIVEAU_2 --> NIVEAU_CRITIQUE : N1 and N2 and N3
+    NIVEAU_CRITIQUE --> NIVEAU_2 : not N3
+
+    NIVEAU_0 --> ERREUR_NIVEAU : combinaison incohérente
+    NIVEAU_1 --> ERREUR_NIVEAU : combinaison incohérente
+    NIVEAU_2 --> ERREUR_NIVEAU : combinaison incohérente
+    NIVEAU_CRITIQUE --> ERREUR_NIVEAU : combinaison incohérente
+    ERREUR_NIVEAU --> NIVEAU_0 : combinaison cohérente
