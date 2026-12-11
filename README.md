@@ -4,6 +4,8 @@ Système automatique de **gestion du niveau d'une citerne** à base d'**ESP32-S3
 
 Le projet a été conçu et simulé sous **Mokxi** (fichier [`Gestion citerne.mokxi.json`](Gestion%20citerne.mokxi.json)).
 
+> **Réalisé avec Claude (Anthropic)** : le programme Arduino ([`gestion_citerne.ino`](firmware/gestion_citerne/gestion_citerne.ino)) et la rédaction de la documentation (README, modélisation SysML, chaînes d'information et de puissance, câblage) ont été réalisés par Claude. Voir la section [Crédits](#crédits).
+
 ---
 
 ## Contenu du dépôt
@@ -15,6 +17,8 @@ Le projet a été conçu et simulé sous **Mokxi** (fichier [`Gestion citerne.mo
 | [`docs/sysml.md`](docs/sysml.md) | Modélisation SysML complète (exigences, cas d'utilisation, BDD, IBD, états, séquence) |
 | [`docs/chaine-information-puissance.md`](docs/chaine-information-puissance.md) | Chaîne d'information et chaîne de puissance détaillées |
 | [`docs/cablage.md`](docs/cablage.md) | Brochage et câblage |
+| [`images/`](images) | Diagrammes au format PNG |
+| [`diagrams/`](diagrams) | Sources Mermaid (`.mmd`) des diagrammes |
 
 ---
 
@@ -67,3 +71,14 @@ Tous les diagrammes SysML (exigences, cas d'utilisation, IBD, machine à états,
 3. Téléverser, puis ouvrir le moniteur série à **115200 bauds** : chaque changement d'état est tracé (`N1N2N3=110 -> Niveau 2`).
 
 > Les pompes sont alimentées par une source 6 V **séparée** (≈ 1,5 A max par pompe, R = 4 Ω). Ne jamais les alimenter depuis la broche 5 V de l'ESP32. Les masses doivent être communes côté commande relais.
+
+---
+
+## Crédits
+
+| Élément | Réalisation |
+|---|---|
+| Programme Arduino (`gestion_citerne.ino`) | Écrit par **Claude** (Anthropic) |
+| Rédaction de la documentation (README, `docs/`) | Rédigée par **Claude** (Anthropic) |
+| Diagrammes SysML et chaînes d'information / de puissance (`diagrams/`, `images/`) | Conçus et générés par **Claude** (Anthropic) |
+| Montage et simulation Mokxi | Marshawey |
