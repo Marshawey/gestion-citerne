@@ -19,11 +19,12 @@ flowchart TB
     classDef mo fill:#e6fcf5,stroke:#0ca678,stroke-width:2px,color:#063d2c
     classDef ext fill:#f8f9fa,stroke:#868e96,stroke-dasharray:4 3,color:#212529
 
-    IN_I(["Niveau d'eau<br/>(grandeur physique)"]):::ext
-    OUT_I(["Utilisateur<br/>(information visuelle & sonore)"]):::ext
-
     subgraph CI["🧠 CHAÎNE D'INFORMATION"]
         direction LR
+        IN_I(["Niveau d'eau<br/>(grandeur physique)"]):::ext
+        OUT_I(["Utilisateur<br/>(info visuelle & sonore)"]):::ext
+        IN_I -.-> ACQ
+        COM -.-> OUT_I
         ACQ["<b>ACQUÉRIR</b><br/>Capteurs à flotteur<br/>N1 · N2 · N3<br/><i>contact NO</i>"]:::info
         TRA["<b>TRAITER</b><br/>ESP32-S3<br/><i>programme Arduino<br/>machine à 5 états</i>"]:::info
         COM["<b>COMMUNIQUER</b><br/>LCD 20×4 I²C (0x27)<br/>Voyant rouge V1<br/>Buzzer BZ1 2 kHz<br/>Moniteur série 115200"]:::info
@@ -33,6 +34,8 @@ flowchart TB
 
     subgraph CP["⚡ CHAÎNE DE PUISSANCE"]
         direction LR
+        MOE(["💧 Eau dans<br/>la citerne"]):::mo
+        MOS(["🚰 Eau<br/>évacuée"]):::mo
         ALI["<b>ALIMENTER</b><br/>Alimentation 6 V DC<br/><i>(5 V USB pour la logique)</i>"]:::puis
         DIS["<b>DISTRIBUER</b><br/>2 modules relais<br/>COM → NO<br/><i>commande 5 V, actif HIGH</i>"]:::puis
         CON["<b>CONVERTIR</b><br/>2 pompes 6 V DC<br/>P1 · P2<br/><i>électrique → hydraulique</i>"]:::puis
@@ -42,18 +45,14 @@ flowchart TB
         DIS -->|"énergie électrique<br/>distribuée"| CON
         CON -->|"énergie hydraulique<br/>(débit, pression)"| TRS
         TRS -->|"eau en<br/>mouvement"| AGI
+        MOE ==>|"matière d'œuvre"| AGI
+        AGI ==> MOS
     end
 
-    MOE(["💧 Eau dans la citerne"]):::mo
-    MOS(["🚰 Eau évacuée"]):::mo
-
-    IN_I -.-> ACQ
-    COM -.-> OUT_I
-    TRA ==>|"ORDRES<br/>GPIO1 → Relais 1<br/>GPIO42 → Relais 2"| DIS
-    MOE ==> AGI
-    AGI ==> MOS
-    AGI -.->|"retour : le niveau baisse"| IN_I
+    CI ==>|"ORDRES : GPIO1 → Relais 1 · GPIO42 → Relais 2"| CP
 ```
+
+> Les **ordres** de l'ESP32-S3 (TRAITER) commandent les relais (DISTRIBUER). En évacuant l'eau, la chaîne de puissance fait baisser le niveau mesuré par la chaîne d'information : c'est une **boucle de régulation tout-ou-rien**.
 
 ---
 
