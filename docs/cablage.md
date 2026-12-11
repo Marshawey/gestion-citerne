@@ -19,13 +19,10 @@
 
 ## Circuit de puissance
 
-```mermaid
-flowchart LR
-    V6(["+6 V"]) --> C1["Relais 1<br/>COM → NO"] --> P1["Pompe P1<br/>V+ / V−"] --> G(["GND 6 V"])
-    V6 --> C2["Relais 2<br/>COM → NO"] --> P2["Pompe P2<br/>V+ / V−"] --> G
-    E1["ESP32 GPIO1"] -.->|IN| C1
-    E2["ESP32 GPIO42"] -.->|IN| C2
-```
+![Circuit de puissance](../images/cablage-puissance.png)
+
+<sub>Source : [`diagrams/cablage-puissance.mmd`](../diagrams/cablage-puissance.mmd)</sub>
+
 
 ## Nomenclature
 
